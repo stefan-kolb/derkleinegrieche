@@ -421,7 +421,9 @@ function overflowingAncestor(el) {
  ***********************************************/
 
 function addEvent(type, fn, bubble) {
-    window.addEventListener(type, fn, (bubble||false));
+    // Wheel/touch listeners on window are passive by default in modern browsers,
+    // which makes preventDefault() fail. Register them explicitly as non-passive.
+    window.addEventListener(type, fn, { capture: !!bubble, passive: false });
 }
 
 function removeEvent(type, fn, bubble) {
