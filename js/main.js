@@ -1,7 +1,7 @@
 function openingHours() {
 	var d = new Date();
     var n = d.getDay();
-    var now = d.getHours() + "." + d.getMinutes();
+    var now = d.getHours() + d.getMinutes() / 100;
     var weekdays = [
         ["Sonntag", 11.30, 14.00, 17.00, 21.30],
         ["Montag"],
@@ -14,12 +14,11 @@ function openingHours() {
     var day = weekdays[n];
 
 	function next(today) {
-		var i = (today + 1) % 7;
-		while(i) {
+		for (var k = 1; k <= 7; k++) {
+			var i = (today + k) % 7;
 			if (weekdays[i].length > 1) {
 				return weekdays[i];
 			}
-			i++;
 		}
 	}
 	
